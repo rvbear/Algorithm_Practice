@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 45.7 MB (Beats 83.57%), 시간: 16 ms (Beats 88.90%), 언어: Java
+메모리: 46 MB (Beats 47.09%), 시간: 4 ms (Beats 99.95%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Stack, Monotonic Stack
 
 ### 제출 일자
 
-2026년 12월 20일 21:39:35
+2026년 12월 20일 21:41:40
 
 > 출처: LeetCode, https://leetcode.com/
