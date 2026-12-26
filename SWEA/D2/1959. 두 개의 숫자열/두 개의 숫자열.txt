@@ -1,0 +1,44 @@
+import java.util.*;
+
+class Solution {
+	public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+
+        int T = sc.nextInt();
+        int N, M, max;
+        int[] arrA, arrB;
+
+        for (int t = 1; t <= T; t++) {
+            N = sc.nextInt();
+            M = sc.nextInt();
+            arrA = new int[N];
+            arrB = new int[M];
+
+            for (int i = 0; i < N; i++) {
+                arrA[i] = sc.nextInt();
+            }
+
+            for (int i = 0; i < M; i++) {
+                arrB[i] = sc.nextInt();
+            }
+
+            System.out.println("#" + t + " " + findMax(N < M ? arrA : arrB, N <= M ? arrB : arrA));
+        }
+    }
+
+    private static int findMax(int[] arrA, int[] arrB) {
+        int max = 0;
+
+        for (int i = 0; i <= arrB.length - arrA.length; i++) {
+            int temp = 0;
+
+            for (int j = 0; j < arrA.length; j++) {
+                temp += arrA[j] * arrB[i + j];
+            }
+
+            max = Math.max(max, temp);
+        }
+
+        return max;
+    }
+}
