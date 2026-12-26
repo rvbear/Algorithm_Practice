@@ -1,0 +1,61 @@
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+        StringBuilder sb;
+
+        int T = sc.nextInt();
+        int N;
+        int[][] matrix;
+
+        for (int t = 1; t <= T; t++) {
+            N = sc.nextInt();
+            matrix = new int[N][N];
+
+            for (int i = 0; i < N; i++) {
+                for (int j = 0; j < N; j++) {
+                    matrix[i][j] = sc.nextInt();
+                }
+            }
+
+            int[][] rotate90 = rotate(matrix, N);
+            int[][] rotate180 = rotate(rotate90, N);
+            int[][] rotate270 = rotate(rotate180, N);
+
+            sb = new StringBuilder();
+
+            for (int i = 0; i < N; i++) {
+                for (int j = 0; j < N; j++) {
+                    sb.append(rotate90[i][j]);
+                }
+                sb.append(" ");
+
+                for (int j = 0; j < N; j++) {
+                    sb.append(rotate180[i][j]);
+                }
+                sb.append(" ");
+
+                for (int j = 0; j < N; j++) {
+                    sb.append(rotate270[i][j]);
+                }
+                sb.append("\n");
+            }
+
+            System.out.println("#" + t);
+            System.out.print(sb.toString());
+        }
+    }
+
+    private static int[][] rotate(int[][] matrix, int n) {
+        int[][] result = new int[n][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                result[i][j] = matrix[n - 1 - j][i];
+            }
+        }
+
+        return result;
+    }
+}
